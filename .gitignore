@@ -1,0 +1,13 @@
+data/
+output/
+migration.log
+migration
+validation_report.txt
+validation_report
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+Thumbs.db
+.DS_Store

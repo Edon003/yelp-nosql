@@ -1,0 +1,42 @@
+# docker-compose.yml — brings up both databases for the pipeline.
+#
+#   docker compose up -d        # start Postgres + MongoDB
+#   docker compose down -v      # stop and wipe volumes
+#
+# Then run the pipeline from your host (see README). The default env vars in
+# src/config.py already point at these services on localhost.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: yelp_pg
+    environment:
+      POSTGRES_DB: yelp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5544:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d yelp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: yelp_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  mongodata:

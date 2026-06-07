@@ -1,0 +1,8 @@
+psycopg2-binary>=2.9
+pymongo>=4.6
+faker>=20.0
+pandas>=2.0
+matplotlib>=3.7
+plotly>=5.18
+# dev/testing only (lets you run the pipeline without a real Mongo daemon):
+mongomock>=4.1
